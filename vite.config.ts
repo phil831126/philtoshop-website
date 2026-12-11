@@ -4,6 +4,7 @@
 //            自動更新 src/data/generated/images.ts 與 content.ts；
 //            新的作品資料夾放進照片後，自動建立 info.txt 範本；正式建置時 info.txt 不會放上網站。
 //            太大的照片（PNG、長邊超過 2000px、超過 500 KB）放進來就自動縮小成 JPG（見 scripts/optimize-images.mjs）。
+//            正式建置時另外替每張照片做 800／1200 寬與原尺寸的 WebP（只在 dist/，手機會下載小檔；見 scripts/webp-variants.mjs）。
 // 【注意事項】一般更新照片與文字不需要修改此檔。
 import { fileURLToPath, URL } from 'node:url'
 import path from 'node:path'
@@ -11,7 +12,8 @@ import fs from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { createMissingSeriesInfo, writeManifest } from './scripts/image-manifest.mjs'
-import { describe, optimizeImages } from './scripts/optimize-images.mjs'
+import { describe, kb, optimizeImages } from './scripts/optimize-images.mjs'
+import { createWebpVariants } from './scripts/webp-variants.mjs'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 
@@ -61,8 +63,8 @@ function imageManifest(): Plugin {
     buildStart() {
       writeManifest(root)
     },
-    // info.txt 只是給網站讀的原稿，不需要放上正式網站
-    closeBundle() {
+    // info.txt 只是給網站讀的原稿，不需要放上正式網站；另外替每張照片做手機用的 WebP 小檔
+    async closeBundle() {
       const distImages = path.join(root, 'dist', 'images')
       const walk = (dir: string) => {
         if (!fs.existsSync(dir)) return
@@ -73,6 +75,16 @@ function imageManifest(): Plugin {
         }
       }
       walk(distImages)
+      const started = Date.now()
+      const webp = await createWebpVariants(distImages)
+      // 有照片轉檔失敗就停止建置：網頁會指向不存在的 WebP，那張照片會顯示不出來
+      if (webp.failed.length) {
+        throw new Error(`WebP 轉檔失敗：\n${webp.failed.map((f) => `  - ${f.file}：${f.message}`).join('\n')}`)
+      }
+      console.log(
+        `\n  🖼 已產生 ${webp.count} 張照片的 WebP（${((Date.now() - started) / 1000).toFixed(1)} 秒）：` +
+          `JPG 合計 ${kb(webp.jpgBytes)} → 手機版 WebP 合計 ${kb(webp.smallBytes)}\n`,
+      )
     },
     configureServer(server) {
       regenerate()

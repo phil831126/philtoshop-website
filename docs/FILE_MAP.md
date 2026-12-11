@@ -66,6 +66,8 @@
 | `scripts/image-manifest.mjs` | 掃描照片寬高，產生 `src/data/generated/images.ts`（dev／build 自動執行） |
 | `scripts/content-files.mjs` | 讀取 info.txt，產生 `src/data/generated/content.ts`；可用的欄位名稱列在這裡 |
 | `scripts/info-templates.mjs` | 新作品資料夾的 info.txt 範本 |
+| `scripts/optimize-images.mjs` | 自動縮小太大的照片（PNG 轉 JPG、長邊 2000px） |
+| `scripts/webp-variants.mjs` | 正式建置時替每張照片做 800／1200 寬與原尺寸 WebP（手機下載小檔；只在 dist/） |
 | `src/data/generated/` | ⚠ 自動產生的照片清單與文字，請勿手動修改 |
 | `src/data/images.ts` | `imageFile()`：首頁／About 照片寬高自動帶入 |
 | `vercel.json` | Vercel 建置設定與深層網址支援 |

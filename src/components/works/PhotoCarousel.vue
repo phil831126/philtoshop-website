@@ -123,7 +123,7 @@ const photoHeightRatio = computed(() => {
               fit="contain"
               :loading="loadingFor(i)"
               :priority="priorityFor(i)"
-              sizes="(max-width: 767px) 80vw, (max-width: 1023px) 35vw, 25vw"
+              sizes="(max-width: 767px) 88vw, (max-width: 1023px) 45vw, 30vw"
             />
           </button>
         </li>
