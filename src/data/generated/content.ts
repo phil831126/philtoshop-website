@@ -25,7 +25,12 @@ export const textFiles: Record<string, TextFile> = {
       "Instagram顯示文字": "",
       "Email": "phil831126@gmail.com",
       "委託表單": "https://forms.gle/WpdXU6rro9XspFKd7",
-      "委託表單顯示文字": "前往填寫"
+      "委託表單顯示文字": "前往填寫",
+      "預約小標": "",
+      "預約標題": "",
+      "預約說明": "",
+      "預約按鈕文字": "",
+      "頁尾預約按鈕文字": ""
     },
     "sections": []
   },

@@ -38,3 +38,17 @@ export const contact: ContactLinks = {
   formUrl: /^https?:\/\//i.test(pick(t, '委託表單')) ? pick(t, '委託表單') : '',
   formLabel: pick(t, '委託表單顯示文字', '前往填寫'),
 }
+
+/**
+ * 「預約拍攝」區塊（首頁最下方、每個分類頁最下方）與頁尾的預約按鈕。
+ * 按鈕連到上面的「委託表單」；委託表單沒填時，整個預約區塊和頁尾按鈕都不顯示。
+ * 文字改 public/images/info.txt 的「預約小標」「預約標題」「預約說明」「預約按鈕文字」「頁尾預約按鈕文字」。
+ */
+export const booking = {
+  url: contact.formUrl,
+  eyebrow: pick(t, '預約小標', 'Booking'),
+  title: pick(t, '預約標題', 'Let’s make something of your own.'),
+  text: pick(t, '預約說明'),
+  buttonLabel: pick(t, '預約按鈕文字', 'Book a session'),
+  footerLabel: pick(t, '頁尾預約按鈕文字', 'Booking'),
+}
