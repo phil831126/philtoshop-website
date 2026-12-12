@@ -26,6 +26,8 @@
 | About 照片與文字 | `public/images/about/info.txt` | 照片、標題、副標、自我介紹 |
 | 文字中加超連結 | 任何「介紹」類欄位 | 寫成 `[顯示文字](網址)` |
 | 檢查照片與 info.txt 寫法 | 終端機 | `npm.cmd run photos` |
+| 搜尋結果的首頁標題、網站介紹 | `public/images/info.txt` | 首頁標題、網站介紹（選填；見 [SEO.md](SEO.md)） |
+| 照片描述（Google 圖片、AI 讀的文字） | `public/images/works/<分類>/<作品>/info.txt` | 照片描述 03（不寫＝自動產生） |
 | 導覽文字（Home／Works／About） | `src/data/site.ts` | `nav[].label`（較少需要改） |
 
 ## 外觀（較少修改）
@@ -70,4 +72,6 @@
 | `scripts/webp-variants.mjs` | 正式建置時替每張照片做 800／1200 寬與原尺寸 WebP（手機下載小檔；只在 dist/） |
 | `src/data/generated/` | ⚠ 自動產生的照片清單與文字，請勿手動修改 |
 | `src/data/images.ts` | `imageFile()`：首頁／About 照片寬高自動帶入 |
-| `vercel.json` | Vercel 建置設定與深層網址支援 |
+| `vercel.json` | Vercel 建置設定（cleanUrls：/about 對應 about.html） |
+| `src/data/seo.ts` | 每頁標題、搜尋說明、連結預覽、結構化資料、llms.txt 內容 |
+| `src/entry-server.ts`、`scripts/prerender.mjs` | 建置時把每頁先做成 HTML，並產生 sitemap.xml、robots.txt、llms.txt、404.html |

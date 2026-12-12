@@ -57,6 +57,17 @@ function photoNotesFrom(fields: Record<string, string>): Record<string, PhotoNot
   return notes
 }
 
+/** 自動照片描述：作品名稱＋分類＋模特＋攝影師與地點 */
+function autoAlt(title: string, categoryId: string, model: string, n: number, total: number): string {
+  const category = getCategory(categoryId)?.name ?? ''
+  const models = model
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(' & ')
+  return `${title} — ${category ? `${category} ` : ''}portrait${models ? ` of ${models}` : ''} by PHILTOSHOP, Taipei (photo ${n} of ${total})`
+}
+
 function buildProject(folder: string, index: number): Project | undefined {
   const [, categoryId, folderName] = folder.split('/')
   if (!categoryId || !folderName || !isCategoryId(categoryId)) return undefined
@@ -82,7 +93,9 @@ function buildProject(folder: string, index: number): Project | undefined {
       src: photoUrl(src),
       width,
       height,
-      alt: note?.alt ?? `${title} — photo ${i + 1} of ${files.length}`,
+      // 照片描述（給 Google 圖片搜尋、AI、螢幕閱讀器）：info.txt 沒寫「照片描述 03」時自動產生，
+      // 例如「被遺忘之人 — Emotional portrait of Hsin by PHILTOSHOP, Taipei (photo 1 of 10)」
+      alt: note?.alt ?? autoAlt(title, categoryId, pick(t, '模特'), i + 1, files.length),
       caption: note?.caption,
     }
   })

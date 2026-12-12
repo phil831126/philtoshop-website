@@ -35,6 +35,7 @@ PowerShell 出現 `npm.ps1` 被封鎖時，改用「命令提示字元」或輸�
 | [docs/CONTENT_EDITING.md](docs/CONTENT_EDITING.md) | 新增作品與照片、放到首頁精選的完整範例 |
 | [docs/FILE_MAP.md](docs/FILE_MAP.md) | 想改什麼 → 開哪個檔案 → 改哪個欄位 |
 | [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md) | Vercel 匯入、設定與部署驗收 |
+| [docs/SEO.md](docs/SEO.md) | 搜尋引擎與 AI 搜尋（SEO／GEO）：自動產生的內容、可調整的文字、Search Console |
 | [docs/VISUAL_CHECK.md](docs/VISUAL_CHECK.md) | 驗收紀錄、與設計稿差異、示意素材與待替換清單 |
 
 ## 結構

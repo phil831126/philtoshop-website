@@ -18,6 +18,13 @@
 # 瀏覽器分頁標題後面的名稱，例如「Emotional — PHILTOSHOP」
 分頁標題：PHILTOSHOP
 
+# ── 搜尋引擎（Google、AI 搜尋）──（選填，留空＝自動，說明見 docs/SEO.md）
+# 首頁在搜尋結果顯示的標題（預設：PHILTOSHOP｜台北人像攝影師 Phil 的攝影作品集）
+首頁標題：
+
+# 網站介紹：首頁在搜尋結果下方的一兩句說明，也會給 AI 當作網站摘要
+網站介紹：
+
 # 頁尾版權名稱
 版權：PHILTOSHOP
 

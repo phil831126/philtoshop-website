@@ -15,6 +15,13 @@ import { getProject } from './projects'
 import { focus, imagePath, pick, textFile, yes } from './text'
 
 const FOLDER = 'home'
+
+/** 舊的通用描述「Photograph by Philtoshop」對搜尋沒有幫助，視為沒填、改用自動產生的描述 */
+const GENERIC_ALT = /^photograph by philtoshop$/i
+const altText = (fields: Record<string, string>, key: string, auto: string) => {
+  const v = pick(fields, key)
+  return v && !GENERIC_ALT.test(v) ? v : auto
+}
 const home = textFile(FOLDER)
 const t = home.fields
 
@@ -31,7 +38,7 @@ function parseLink(value: string): { categoryId: CategoryId; projectId?: string 
 
 export const hero: HomeHero = {
   image: imageFile(imagePath(FOLDER, t['主照片'], 'hero.jpg'), {
-    alt: pick(t, '主照片描述', 'Photograph by Philtoshop'),
+    alt: altText(t, '主照片描述', 'PHILTOSHOP — portrait photography by Phil, Taipei 台北人像攝影'),
     objectPosition: focus(t['主照片對焦']),
   }),
   tagline: pick(t, '標語', 'Capturing every\nmoment, the\nunreserved\nversion of you.'),
@@ -52,13 +59,19 @@ export const LAYOUTS: FeaturedLayout[] = ['wide-left', 'offset-right', 'inset-le
 export const featured: FeaturedWork[] = home.sections.map((s, i) => {
   const f = s.fields
   const link = parseLink(pick(f, '連結', 'emotional'))
+  const project = link.projectId ? getProject(link.projectId, link.categoryId) : undefined
+  const autoAlt = [
+    pick(f, '標題', link.categoryId),
+    project ? `｜${project.title}` : '',
+    ` — portrait${project?.model ? ` of ${project.model.split('\n').join(' & ')}` : ''} by PHILTOSHOP, Taipei`,
+  ].join('')
   return {
     id: `featured-${i + 1}`,
     label: s.title,
     categoryId: link.categoryId,
     projectId: link.projectId,
     image: imageFile(imagePath(FOLDER, f['照片'], `featured-${i + 1}.jpg`), {
-      alt: pick(f, '照片描述', 'Photograph by Philtoshop'),
+      alt: altText(f, '照片描述', autoAlt),
       objectPosition: focus(f['對焦']),
     }),
     number: pick(f, '編號'),

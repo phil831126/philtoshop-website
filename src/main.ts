@@ -6,6 +6,7 @@
  * 【注意事項】樣式載入順序：字型 → tokens.css（變數）→ base.css（基礎）。
  */
 import { createApp } from 'vue'
+import { createWebHistory } from 'vue-router'
 
 // 字型（自架，不依賴外部字型服務；只下載實際用到的語系子集）
 import '@fontsource-variable/source-serif-4/opsz.css'
@@ -18,7 +19,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 
 import App from './App.vue'
-import { router } from './router'
+import { createAppRouter } from './router'
 import { protectPhotos } from './composables/protectPhotos'
 
 if (import.meta.env.DEV) {
@@ -28,4 +29,6 @@ if (import.meta.env.DEV) {
 // 照片上不能按右鍵另存、不能拖曳（見 composables/protectPhotos.ts）
 protectPhotos()
 
-createApp(App).use(router).mount('#app')
+// #app 裡已經有正式建置時預先產生的頁面內容（給搜尋引擎與 AI 讀，見 scripts/prerender.mjs）；
+// mount 會換成可以操作的版本，畫面看起來一樣
+createApp(App).use(createAppRouter(createWebHistory(import.meta.env.BASE_URL))).mount('#app')

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/photos.mjs check && vue-tsc --build && vite build",
+    "build": "node scripts/photos.mjs check && vue-tsc --build && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "vue-tsc --build",
     "photos": "node scripts/photos.mjs",

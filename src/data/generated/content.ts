@@ -20,6 +20,8 @@ export const textFiles: Record<string, TextFile> = {
       "網站名稱": "PHILTOSHOP",
       "副標": "PHOTOGRAPHY PORTFOLIO",
       "分頁標題": "PHILTOSHOP",
+      "首頁標題": "",
+      "網站介紹": "",
       "版權": "PHILTOSHOP",
       "Instagram": "@philtoshop",
       "Instagram顯示文字": "",

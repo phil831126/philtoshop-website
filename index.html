@@ -1,34 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Philtoshop Photography Portfolio." />
     <meta name="theme-color" content="#141312" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Philtoshop Photography Portfolio</title>
-
-    <!--
-      連結預覽（貼到 Instagram、LINE、Facebook 私訊時出現的圖片與標題）
-      - 圖片：public/og-image.jpg（1200×630）；想換圖，用同檔名覆蓋即可
-      - 網址：og:image 必須是完整網址。網站現在用 https://www.philtoshop.com（主網址；
-        philtoshop.com 會自動轉到 www），philtoshop-website.vercel.app 也仍然能開。
-        日後若再換網域，把下面兩處一起改掉（見 docs/DEPLOY_VERCEL.md）
-      - 社群軟體會把預覽暫存一段時間，更新後可能要等一下，或換個網址參數（例如 ?v=2）重新分享
-    -->
+    <meta name="author" content="Phil (PHILTOSHOP)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PHILTOSHOP" />
-    <meta property="og:title" content="Philtoshop Photography Portfolio" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      ↓ 每一頁的標題、搜尋說明、連結預覽圖、結構化資料：正式建置時由 scripts/prerender.mjs
+        依 src/data/seo.ts 自動替換（文字來源是 info.txt），這裡只是開發模式用的預設值，平常不用改。
+      - 預覽圖預設是 public/og-image.jpg（1200×630）；分類頁、About 會自動用該頁的照片
+      - og:image 必須是完整網址；日後換網域，改 src/data/seo.ts 的 SITE_URL 和下面這行
+      - 社群軟體會把預覽暫存一段時間，更新後可能要等一下，或換個網址參數（例如 ?v=2）重新分享
+    -->
+    <!--seo-->
+    <title>PHILTOSHOP｜台北人像攝影師 Phil 的攝影作品集</title>
+    <meta name="description" content="台北人像攝影師 Phil（PHILTOSHOP）的攝影作品集。Capturing every moment, the unreserved version of you." />
+    <meta property="og:title" content="PHILTOSHOP｜台北人像攝影師 Phil 的攝影作品集" />
     <meta property="og:description" content="Capturing every moment, the unreserved version of you." />
     <meta property="og:image" content="https://www.philtoshop.com/og-image.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Golden light on a breaking wave" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Philtoshop Photography Portfolio" />
+    <meta property="og:image:alt" content="PHILTOSHOP — Photography by Phil" />
+    <meta name="twitter:title" content="PHILTOSHOP｜台北人像攝影師 Phil 的攝影作品集" />
     <meta name="twitter:description" content="Capturing every moment, the unreserved version of you." />
     <meta name="twitter:image" content="https://www.philtoshop.com/og-image.jpg" />
+    <!--/seo-->
   </head>
   <body>
     <div id="app"></div>
